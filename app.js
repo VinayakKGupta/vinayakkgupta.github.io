@@ -33,7 +33,6 @@ const git='https://github.com/VinayakKGupta',mail='kguptavinayak@gmail.com',link
 const icon=(d)=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'
 const sun=icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')
 const arrow=icon('<path d="M4 12h16m-6-6 6 6-6 6"/>')
-const resume='<a class="btn" download href="Vinayak-Gupta.pdf">'+icon('<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>')+'Download résumé</a>'
 const tags=s=>s.split(' · ').map(t=>'<small>'+t+'</small>').join('')
 const shots={"telemetry": ["telemetry0.jpeg", "telemetry1.jpeg", "telemetry2.jpeg"], "mining": ["mining0.png", "mining1.png", "mining2.png", "mining3.png"], "finance": ["finance0.png", "finance1.png", "finance2.png"], "logistics": ["logistics0.png", "logistics1.png", "logistics2.png", "logistics3.png", "logistics4.png", "logistics5.png"], "customers": ["customers0.png", "customers1.png", "customers2.png", "customers3.png", "customers4.png", "customers5.png", "customers6.png", "customers7.png", "customers8.png"], "crashes": ["crashes0.png", "crashes1.png", "crashes2.png", "crashes3.png"], "coffee": ["coffee0.png", "coffee1.png", "coffee2.png", "coffee3.png", "coffee4.png"]}
 const studies=[
@@ -165,7 +164,7 @@ function home(){return `<section class="hero"><div><label><i></i>Available for o
 <h1>Vinayak <em>(Vinny)</em><br>Gupta</h1>
 <h2>Data Analyst <span>&</span> BI Developer</h2>
 <p>I’m a data analyst with a mechanical engineering background. I’ve designed automated warehouses, coordinated student applications and analysed data for nonprofits, consultancies and local government. Today I use SQL and Power BI to help municipal teams verify payroll for 6,500 employees.</p>
-<div class="actions"><a class="btn primary" href="#projects">View projects ${arrow}</a>${resume}</div>
+<div class="actions"><a class="btn primary" href="#projects">View projects ${arrow}</a></div>
 </div><div class="portrait"><div class="orbit"></div><div class="crop"><img src="vinny.webp" alt="Vinayak Gupta"></div><strong>✦</strong><aside>${[12,22,17,32,25,40].map(h=>'<u style="height:'+h+'px"></u>').join('')}</aside></div></section>
 <section id="projects"><div class="heading"><h3>Projects</h3><div id="filters">${['All','Power BI','Excel','Tableau','Machine Learning','Statistical Analysis'].map((f,i)=>'<button class="'+(i?'':'active')+'">'+f+'</button>').join('')}</div></div>
 <div class="cards">${projects.map(([slug,title,s,q],i)=>`<a class="card" href="${slug}.html">${art(i)}<article><h2>${title} ↗</h2><p>${q}</p>${tags(s)}</article></a>`).join('')}</div></section>
@@ -176,7 +175,7 @@ function home(){return `<section class="hero"><div><label><i></i>Available for o
 <section id="about"><h3>About me</h3><p>My first design problems involved warehouse floors. At Addverb, I worked out how much stock a facility could hold and how quickly goods had to move through it. That experience still shapes how I approach analytics. Before I build a report, I want to understand the decision someone needs to make.</p>
 <p>At Study Group, I handled more than 3,000 student applications. A small error in a record could affect a refund or deferral. Today, when I build payroll dashboards at Austere Systems, I check the underlying figures in PostgreSQL before sharing them with the team.</p>
 <p>During my Master of Data Science at UWA, I worked with the Path of Hope Foundation to compare legislation across more than 190 countries. Presenting our findings to over 60 people taught me to explain what a chart means before describing how I built it. I still practise that skill at Data Science Toastmasters.</p>
-<p>I’m based in Perth and open to roles across Australia. I especially enjoy projects where I can follow a question all the way from the first SQL query to a conversation with the people who use the dashboard.</p><h2>Education</h2><p>Master of Data Science · University of Western Australia, 2025<br>BTech in Mechanical Engineering · Manipal University Jaipur, 2021</p><h2>Training & credentials</h2><p>Microsoft Fabric Analytics Engineer (DP-600) · Google Data Analytics course · Deloitte virtual job simulation</p>${resume}</section>`}
+<p>I’m based in Perth and open to roles across Australia. I especially enjoy projects where I can follow a question all the way from the first SQL query to a conversation with the people who use the dashboard.</p><h2>Education</h2><p>Master of Data Science · University of Western Australia, 2025<br>BTech in Mechanical Engineering · Manipal University Jaipur, 2021</p><h2>Training & credentials</h2><p>Microsoft Fabric Analytics Engineer (DP-600) · Google Data Analytics course · Deloitte virtual job simulation</p></section>`}
 
 function detail(i){
 const [slug,title,s,q,a,b,r]=projects[i], [labels,...steps]=studies[i], photos=shots[slug]
