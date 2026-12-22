@@ -29,7 +29,7 @@ const jobs=[
 'Designed warehouse automation solutions worth approximately $2.7 million for more than 20 enterprise clients.',
 'Worked with clients, executives and business analysts to establish storage needs, throughput targets and budget constraints.',
 'Translated those requirements into layouts in AutoCAD and BricsCAD and selected robotic systems to fit each warehouse.']]]
-const git='https://github.com/VinayakKGupta',mail='kguptavinayak@gmail.com',linked='https://www.linkedin.com/in/vinnyconnects'
+const git='https://github.com/VinayakKGupta',mail='kguptavinayak@gmail.com',linked='https://www.linkedin.com/in/vinnyconnects/'
 const icon=(d)=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'
 const sun=icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')
 const arrow=icon('<path d="M4 12h16m-6-6 6 6-6 6"/>')
@@ -224,6 +224,12 @@ $('#ask').onclick=async()=>{dlg.showModal();input.focus();try{if(!model&&await L
 $('#closeChat').onclick=()=>dlg.close()
 async function answer(q){
 const x=q.toLowerCase().replace(/[’']/g,'')
+// Keep Azure Data Factory distinct from the Microsoft Fabric telemetry project.
+if(/\b(?:azure[\s-]*data[\s-]*factory|data[\s-]*factory|adf)\b/.test(x)){
+topic=-1;previous=0
+suggest(['Fabric project','Azure SQL project','Current role'])
+return ['Vinny’s portfolio shows a Microsoft Fabric telemetry pipeline and Azure SQL reporting. It doesn’t currently show a completed Azure Data Factory (ADF) project. Fabric Data Factory and Azure Data Factory are related, but they are separate services.']
+}
 const employer=jobs.find(j=>x.includes(j[1]==='Grad Careers'?'grad careers':j[1].toLowerCase().split(' ')[0])&&j[1]!=='Study Group'&&j[1]!=='Path of Hope Foundation'||j[1]==='Study Group'&&x.includes('study group')||j[1]==='Path of Hope Foundation'&&x.includes('path of hope'))
 if(employer){const [,company,role,,stack,points]=employer;return [company+' · '+role+'\n\n'+points.slice(0,2).join(' ')+'\n\nTools and skills · '+stack,['./#experience','See his experience']]}
 let i=topics.findIndex(t=>t[0].test(x))
